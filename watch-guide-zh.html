@@ -3,59 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Apple Watch 录音教程｜轻点标记、iPhone 回放和按小时导出 M4A｜Soundmory Lite</title>
-  <meta name="description" content="用免费的 Soundmory Lite 在 Apple Watch 上录下排练。轻点一下做标记，等录音同步到 iPhone 后，回听那一句，再按小时导出 M4A。附英文界面操作说明。">
+  <title>Apple Watch 录音教程｜轻点标记、同步到 iPhone 回听｜Soundmory Lite</title>
+  <meta name="description" content="试听两遍练习曲。在 Apple Watch 录音时轻点做标记，等音频同步到 iPhone，在 Today 点 Latest mark 回听，还能按小时导出 M4A。附英文界面指引。">
   <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="watch-guide.css">
   <link rel="canonical" href="https://lemon-tea-ai.github.io/soundmory-lite-support/watch-guide-zh.html">
   <link rel="alternate" hreflang="en" href="https://lemon-tea-ai.github.io/soundmory-lite-support/watch-guide.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://lemon-tea-ai.github.io/soundmory-lite-support/watch-guide-zh.html">
-  <style>
-    .rehearsal { margin: 1.55rem 0 1.4rem; }
-    .rehearsal-title {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: .35rem 1rem;
-      margin-bottom: .75rem;
-    }
-    .rehearsal-title p { font-size: .9rem; color: #325c50; }
-    .rehearsal-cards {
-      display: grid;
-      grid-auto-flow: column;
-      grid-auto-columns: 100%;
-      max-width: 23rem;
-      margin-inline: auto;
-      gap: .8rem;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scrollbar-color: var(--teal) transparent;
-      scrollbar-width: thin;
-      overscroll-behavior-x: contain;
-    }
-    .rehearsal-cards a {
-      position: relative;
-      border-radius: .8rem;
-      overflow: hidden;
-      scroll-snap-align: start;
-      cursor: zoom-in;
-    }
-    .rehearsal-cards img { display: block; width: 100%; height: auto; }
-    .rehearsal-cards a::after {
-      position: absolute;
-      inset: 0;
-      content: "";
-      border-radius: inherit;
-      border: 1px solid #103e322b;
-    }
-    .rehearsal-cards a:focus-visible { outline-offset: -5px; }
-    .rehearsal-cards a:focus-visible::after { border: 3px solid #fff; }
-    @media (min-width: 48rem) {
-      .rehearsal-cards { grid-auto-columns: minmax(0, 1fr); max-width: none; overflow: visible; }
-      .rehearsal-swipe { display: none; }
-    }
-  </style>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Soundmory Lite">
+  <meta property="og:url" content="https://lemon-tea-ai.github.io/soundmory-lite-support/watch-guide-zh.html">
+  <meta property="og:title" content="手表上点一下，回听刚才那段。｜Soundmory Lite">
+  <meta property="og:description" content="同一段旋律，多停一拍有什么不同？在 Apple Watch 录音时轻点标记，同步后用 iPhone 回听。">
+  <meta property="og:image" content="https://lemon-tea-ai.github.io/soundmory-lite-support/assets/mark-replay/share-zh.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Soundmory Lite，录音时轻点 Apple Watch 做标记，同步后在 iPhone 点 Latest mark 回听。">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="assets/mark-replay/listen.js" defer></script>
 </head>
 <body>
   <header>
@@ -63,59 +28,81 @@
     <a class="language" href="watch-guide.html" lang="en" hreflang="en">English</a>
   </header>
   <main>
-    <h1>轻点做标记，<br><span>回听那一句。</span></h1>
-    <p class="lead">用 Apple Watch 录音时，轻点一下屏幕做标记。等录音同步到 iPhone，就能从标记附近开始听。</p>
-    <a class="store" href="https://apps.apple.com/app/apple-store/id6834544540?pt=127458887&amp;ct=liteGuideZH&amp;mt=8">
+    <h1>手表上点一下，<br><span>回听刚才那段。</span></h1>
+    <p class="lead">用 Apple Watch 录音时，弹完轻点表屏做标记。同步后，在 iPhone 点 <strong lang="en">Latest mark</strong> 回听。</p>
+    <a class="store" id="download" href="https://apps.apple.com/app/apple-store/id6834544540?pt=127458887&amp;ct=liteGuideZH&amp;mt=8">
       在 App Store 免费下载
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
     </a>
-    <p class="requirements">录音需要 Apple Watch（watchOS 10 或更高版本）和与之配对的 iPhone（iOS 17 或更高版本）。<span>App 界面目前仅支持英文。</span></p>
+    <p class="requirements">需配对 Apple Watch（watchOS 10+）和 iPhone（iOS 17+）。<span>App 为英文界面，不提供转写。</span></p>
 
-    <section class="rehearsal" aria-labelledby="rehearsal-title">
-      <div class="rehearsal-title">
-        <h2 id="rehearsal-title">一个人练台词</h2>
-        <p><span class="rehearsal-swipe">左右滑动 · </span>点图放大</p>
+    <section class="listen" id="listen" aria-labelledby="listen-title">
+      <h2 id="listen-title">哪一遍多停了一拍？</h2>
+      <p>网页试听 · 两段合成旋律都从标记前 10 秒开始。</p>
+      <div class="sample" data-take="first">
+        <h3>第一遍 <time datetime="09:42:15">9:42:15</time></h3>
+        <audio controls preload="none" aria-label="第一遍" src="assets/mark-replay/first.mp3"></audio>
       </div>
-      <div class="rehearsal-cards">
-        <a href="assets/rehearsal-zh/01-cover.png">
-          <img src="assets/rehearsal-zh/01-cover.png" width="1080" height="1440"
-               alt="放大第 1 张图，排练示例。上午 10 点到 11 点的录音中，10:30 有一个书签。">
-        </a>
-        <a href="assets/rehearsal-zh/02-mark.png">
-          <img src="assets/rehearsal-zh/02-mark.png" width="1080" height="1440" loading="lazy"
-               alt="放大第 2 张图，手表录音时，念到“末班车，等我一下！”就轻点一下屏幕。练完长按 1.2 秒停止录音。">
-        </a>
-        <a href="assets/rehearsal-zh/03-replay.png">
-          <img src="assets/rehearsal-zh/03-replay.png" width="1080" height="1440" loading="lazy"
-               alt="放大第 3 张图，等录音同步到 iPhone，在 Today 打开书签，选 10:30 回听。展开上午 10 点这一栏，导出已同步的录音。">
-        </a>
+      <div class="sample" data-take="latest">
+        <h3>最近的标记 <time datetime="10:42:15">10:42:15</time></h3>
+        <audio controls preload="none" aria-label="第二遍" src="assets/mark-replay/latest.mp3"></audio>
       </div>
+      <p class="audio-error" role="status" hidden>这里无法播放。请直接打开<a href="assets/mark-replay/first.mp3">第一遍</a>或<a href="assets/mark-replay/latest.mp3">第二遍</a>试听。</p>
+      <details class="answer">
+        <summary>听出区别了吗？</summary>
+        <p>两遍的音符相同。第二遍在最后一个和弦前多停了一拍。两次标记都在和弦之后。<a href="#download">回到下载入口</a></p>
+      </details>
     </section>
 
-    <ol role="list">
+    <ol role="list" id="steps">
       <li>
-        <h2>用 Apple Watch 录音</h2>
-        <p>在两台设备上安装 Soundmory Lite。在手表上打开 App，轻点 <strong lang="en">Tap to record</strong> 上方的麦克风图标。如果出现权限提示，请允许使用麦克风。录到他人的声音前，请先征得同意。</p>
+        <h2>在 Apple Watch 上轻点标记</h2>
+        <div class="start">
+          <img src="assets/mark-replay/watch-start.png" width="116" height="137" alt="手表上的 Soundmory Lite，麦克风图标在 Tap to record 上方。">
+          <p>在 iPhone 和配对的手表上都装好 Lite。录到他人声音前，请先征得同意。在手表上点 <strong lang="en">Tap to record</strong> 上方的麦克风，按提示授权。</p>
+        </div>
+        <p>弹完最后一个音，轻点一下表屏。书签图标 <svg class="mark" viewBox="0 0 20 24" aria-hidden="true"><path d="M2 22V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v18l-8-5Z"/></svg> 会闪一下，录音继续。练完长按表屏 <strong>1.2 秒</strong>停止。</p>
       </li>
       <li>
-        <h2>轻点一下做标记</h2>
-        <p>比如，上午 10:30 念到“末班车，等我一下！”时，轻点一下手表屏幕。书签图标会闪一下，录音继续。排练结束后，长按屏幕 1.2 秒停止录音。</p>
+        <h2>在 iPhone 上查看同步进度</h2>
+        <p>打开 Lite 的 <strong lang="en">Today</strong>（今天）。录音会分批传过来。<strong lang="en">Synced to iPhone</strong> 显示手机已收到的录音时长，点时长可查看同步详情。</p>
+        <figure class="today">
+          <img src="assets/mark-replay/today.png" width="1206" height="810" alt="Today 有两个书签，iPhone 已收到 1 分钟录音，最近的标记是上午 10:42:15。手表上还有多少录音待传，暂时未知。">
+          <figcaption>Lite 的 <span lang="en">Today</span> 界面 · iPhone 模拟器示例</figcaption>
+        </figure>
       </li>
       <li>
-        <h2>在 iPhone 上回听</h2>
-        <p>等录音同步到 iPhone，打开 <strong lang="en">Today</strong>（今天）。要听之前的录音，先在 <strong lang="en">Library</strong>（录音库）选日期。轻点带数字的书签图标，在 <strong lang="en">Marked moments</strong>（已标记的时刻）里点选 10:30 那条。播放可能会从标记前几秒开始。</p>
+        <h2>点最近的标记回听</h2>
+        <p>核对 <strong lang="en">Latest mark</strong> 下的时间，点一下回听今天最近的标记。播放最多会提前 <strong>10 秒</strong>开始。示例中，点 10:42:15 会从 10:42:05 开始听。</p>
+        <p>想比较第一遍？点带数字的书签，在 <strong lang="en">Marked moments</strong> 里选对应时间，示例中是 <strong>9:42:15</strong>。要听往日的录音，先到 <strong lang="en">Library</strong>（录音库）选日期。</p>
       </li>
       <li>
         <h2>按小时导出 M4A</h2>
-        <p>找到上午 10 点这一栏。如果已收起，轻点展开。轻点 <strong lang="en">Play hour</strong> 旁的分享图标
-          <svg class="share" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-3M12 15V2m-4 4 4-4 4 4"/></svg>。如果显示 <strong lang="en">Export M4A</strong>，就点这个按钮。选择保存位置或分享方式，文件只包含这一小时内已同步到 iPhone 的录音。</p>
+        <p>展开相应时段，点 <strong lang="en">Export M4A</strong>。文件只含这一小时内手机已收到的录音。如果稍后还有录音传来，请重新导出。</p>
       </li>
     </ol>
 
-    <details>
-      <summary>录音还没同步过来？</summary>
-      <p>录音会分批同步。把手表和手机放在一起，保持蓝牙和无线局域网开启。在两台设备上都打开 Soundmory Lite，在 iPhone 的 <strong lang="en">Today</strong> 里查看进度。如果稍后又收到了这一小时的录音，请重新导出。为避免丢失录音，请勿卸载任一设备上的 App。</p>
-      <p>从 Lite 1.0.5 起，也可以在 iPhone 的 <strong lang="en">Today</strong> 或 <strong lang="en">Settings</strong>（设置）停止录音。请查看手表是否已确认停止。录音停止后，同步可能还在继续。</p>
+    <details id="install">
+      <summary>聊天里打不开 App Store？</summary>
+      <p>在 iPhone 的 Safari 里打开本页，再点<a href="#download">下载按钮</a>。也可以在 App Store 搜索 <strong lang="en">Soundmory Lite: Voice Memory</strong>，认准页首的薄荷绿图标。</p>
+    </details>
+    <details id="sync">
+      <summary>还没看到刚才的标记？</summary>
+      <p>先核对时间，新录音传来之前可能还显示上一次的标记。让两台设备靠近，开启蓝牙和无线局域网，两端都打开 Lite。在 <strong lang="en">Today</strong> 点已同步时长，如果看到 <strong lang="en">Refresh</strong>，点一下刷新。卸载 App 可能丢失本地录音。</p>
+      <p>如果从 iPhone 发出停止请求，请确认手表已经停止录音。停止后，同步可能还在继续。</p>
+    </details>
+    <details id="speech">
+      <summary>Lite 可以把录音转成文字吗？</summary>
+      <p>不可以。<strong lang="en">Next speech</strong> 会跳到 iPhone 检测到的下一段人声。<strong lang="en">Library</strong> 可以查日期、小时和书签。Lite 不生成转写稿或摘要，也不能搜录音里说过的词。</p>
+    </details>
+    <details id="rehearsal">
+      <summary id="rehearsal-title">一个人练台词，怎么标记？</summary>
+      <p>比如上午 10:30 念完“末班车，等我一下！”，轻点表屏。同步后，在 <strong lang="en">Today</strong> 点带数字的书签，选 10:30 回听。</p>
+      <div class="rehearsal-cards" aria-labelledby="rehearsal-title" role="group">
+        <a href="assets/rehearsal-zh/01-cover.png"><img src="assets/rehearsal-zh/01-cover.png" width="1080" height="1440" loading="lazy" alt="放大图一。练了一小时，只想回听一句？示例书签在上午 10:30。"></a>
+        <a href="assets/rehearsal-zh/02-mark.png"><img src="assets/rehearsal-zh/02-mark.png" width="1080" height="1440" loading="lazy" alt="放大图二。念台词时轻点手表做标记，长按 1.2 秒停止。"></a>
+        <a href="assets/rehearsal-zh/03-replay.png"><img src="assets/rehearsal-zh/03-replay.png" width="1080" height="1440" loading="lazy" alt="放大图三。录音同步到 iPhone 后，从 Today 的书签回听或导出这一小时已收到的录音。"></a>
+      </div>
     </details>
   </main>
   <footer>
